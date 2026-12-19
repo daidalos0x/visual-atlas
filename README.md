@@ -1,31 +1,54 @@
-# 四维空间 · 可视指南
+# Fourth Dimension — An Interactive Visual Guide
 
-一个零依赖的单文件交互动画：用投影、切片、双旋转、高维展开与 4D 视角切换，直观理解四维空间。
+A dependency-free, single-file interactive animation that makes four-dimensional space easier to grasp through projections, slices, double rotations, higher-dimensional cubes and multiple 4D viewing angles.
 
-直接用浏览器打开 [`index.html`](./index.html) 即可，无需构建、无需联网。
+**Live demo:** https://daidalos0x.github.io/fourth-dimension/
 
-## 章节
+Just open [`index.html`](./index.html) in a browser — no build step and no network access required.
 
-| 章节 | 内容 |
+## Chapters
+
+| Chapter | What it shows |
 | --- | --- |
-| 00 · 升维 | 点 → 线段 → 正方形 → 立方体 → 超立方体，逐步「挤出」并联动维度账本 |
-| 01 · 超立方体 | 16 顶点 / 32 棱 / 24 正方形面 / 8 立方体胞，按 X / Y / Z / W 轴色编码 |
-| 02 · 切片 | 「四维球」与「超立方体」两种切片：圆 / 球，以及正四面体 → 截角四面体 → 正八面体 |
-| 03 · 双旋转 | XY 与 ZW 两个平面同时旋转，对比「仅 XY」的普通三维自转 |
-| 04 · 高维 | 4D → 7D 超立方体投影，实时显示顶点 / 棱 / 面 / 胞数量与组合公式 |
-| 05 · 探索 | 透视 / 正交投影；线框 / 逐胞高亮 / 三维展开图；旋转 / 胞腔 / 顶点 / 棱 / 面四种 4D 视角 |
+| **00 · Going Up** | A point is extruded step by step into a line, square, cube and finally a tesseract, with a live ledger of vertices, edges, faces and cells. |
+| **01 · Tesseract** | A rotating hypercube with 16 vertices, 32 edges, 24 square faces and 8 cubic cells. Edges are color-coded by axis (X / Y / Z / W). |
+| **02 · Slices** | Switch between two kinds of cross-sections: a 4D ball passing through 3D space (circle → sphere), or a tesseract cut diagonally (regular tetrahedron → truncated tetrahedron → regular octahedron), paired with a 2D analogy of slicing a cube. |
+| **03 · Double Rotation** | Rotation in two orthogonal planes at once (XY + ZW). Compare it with the single-plane "XY only" mode to see why the fourth dimension makes the hypercube turn inside out. |
+| **04 · Higher Dimensions** | Live projections of 4D, 5D, 6D and 7D hypercubes, with vertex / edge / face / cell counts and the general formula `C(n, k) × 2^(n−k)`. |
+| **05 · Explorer** | A free playground: perspective vs. orthographic projection; wireframe, cell-by-cell highlight or a 3D net of 8 cubes; and four 4D viewing angles (cell-first, vertex-first, edge-first, face-first) in addition to continuous rotation. |
 
-## 操作
+## Controls
 
-- **拖动画面**：旋转三维视角
-- **空格**：暂停 / 继续
-- **← / →**：上一章 / 下一章
-- **数字键 1–6**：直接跳章
-- **R**：从头重播
+- **Drag on the canvas** — rotate the 3D view
+- **Space** — pause / resume
+- **← / →** — previous / next chapter
+- **1–6** — jump directly to a chapter
+- **R** — replay from the beginning
+- **Bottom progress bar / top navigation** — jump to any chapter
 
-在可交互章节（切片、高维、探索）中手动操作后，动画会停留在当前章节，顶部状态变为「自由探索」，方便慢慢对比；点击「重播」或切章即可恢复自动播放。
+In the interactive chapters (Slices, Higher Dimensions, Explorer), manual interaction pauses automatic chapter switching and the status changes to **Free Explore**, so you can compare modes at your own pace. Press Replay or navigate to another chapter to resume the automatic tour.
 
-## 说明
+## Highlights
 
-- 纯 HTML + CSS + Canvas 2D，所有 4D → 3D → 2D 投影均为实时计算。
-- 已适配桌面、平板、手机竖屏与横屏，标题保持单行不换行。
+- Pure HTML + CSS + Canvas 2D. Every 4D → 3D → 2D projection is computed in real time; there are no external libraries, fonts or images.
+- The tesseract slice mode computes the actual 3D cross-section of the hypercube against `x + y + z + w = c` and builds its convex hull on the fly.
+- The higher-dimensional mode uses recursive perspective projection from nD down to 4D, then to 3D and the screen.
+- The explorer's 4D view presets project the hypercube along four symmetry directions: cell center, vertex, edge and square face.
+- Titles stay on a single line, and the layout adapts to desktop, tablet, mobile portrait and landscape screens.
+
+## Run Locally
+
+Open `index.html` directly, or serve the folder:
+
+```bash
+python -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Repository
+
+```text
+.
+├── index.html   # the complete interactive animation
+└── README.md
+```
