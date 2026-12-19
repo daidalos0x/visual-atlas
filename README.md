@@ -1,54 +1,79 @@
-# Fourth Dimension — An Interactive Visual Guide
+# Visual Atlas · 直观图集
 
-A dependency-free, single-file interactive animation that makes four-dimensional space easier to grasp through projections, slices, double rotations, higher-dimensional cubes and multiple 4D viewing angles.
+**Interactive, single-file field guides that make hard ideas visible.**
 
-**Live demo:** https://daidalos0x.github.io/fourth-dimension/
+Visual Atlas is a growing collection of self-contained HTML guides for physics, mathematics, computer science, biology and beyond. Every guide skips the wall of formulas and the passive video: it breaks a topic into a handful of interactive scenes that you can pause, scrub and rewind, then hands you a slider and lets you discover *why it has to be that way*.
 
-Just open [`index.html`](./index.html) in a browser — no build step and no network access required.
+- **Zero dependencies** — one HTML file per guide, no build step, no network calls. Open it by double-clicking, or read it online.
+- **Hands-on by default** — every scene auto-plays like a short film, and the moment you touch a slider it freezes into "free exploration" mode so you can experiment.
+- **Same visual language** — a dark, glassy canvas stage shared by every guide, so the collection feels like one atlas.
 
-## Chapters
+## Live site
 
-| Chapter | What it shows |
-| --- | --- |
-| **00 · Going Up** | A point is extruded step by step into a line, square, cube and finally a tesseract, with a live ledger of vertices, edges, faces and cells. |
-| **01 · Tesseract** | A rotating hypercube with 16 vertices, 32 edges, 24 square faces and 8 cubic cells. Edges are color-coded by axis (X / Y / Z / W). |
-| **02 · Slices** | Switch between two kinds of cross-sections: a 4D ball passing through 3D space (circle → sphere), or a tesseract cut diagonally (regular tetrahedron → truncated tetrahedron → regular octahedron), paired with a 2D analogy of slicing a cube. |
-| **03 · Double Rotation** | Rotation in two orthogonal planes at once (XY + ZW). Compare it with the single-plane "XY only" mode to see why the fourth dimension makes the hypercube turn inside out. |
-| **04 · Higher Dimensions** | Live projections of 4D, 5D, 6D and 7D hypercubes, with vertex / edge / face / cell counts and the general formula `C(n, k) × 2^(n−k)`. |
-| **05 · Explorer** | A free playground: perspective vs. orthographic projection; wireframe, cell-by-cell highlight or a 3D net of 8 cubes; and four 4D viewing angles (cell-first, vertex-first, edge-first, face-first) in addition to continuous rotation. |
+**https://daidalos0x.github.io/visual-atlas/**
 
-## Controls
+| # | Guide | Field | Chapters | Link |
+|---|-------|-------|----------|------|
+| 01 | **Fourth Dimension** (`四维空间`) | Geometry · Higher dimensions | 6 | [guides/fourth-dimension/](https://daidalos0x.github.io/visual-atlas/guides/fourth-dimension/) |
+| 02 | **Relativity** (`相对论`) | Physics · Spacetime | 7 | [guides/relativity/](https://daidalos0x.github.io/visual-atlas/guides/relativity/) |
 
-- **Drag on the canvas** — rotate the 3D view
-- **Space** — pause / resume
-- **← / →** — previous / next chapter
-- **1–6** — jump directly to a chapter
-- **R** — replay from the beginning
-- **Bottom progress bar / top navigation** — jump to any chapter
+### 01 · Fourth Dimension — *a dimension you can see*
 
-In the interactive chapters (Slices, Higher Dimensions, Explorer), manual interaction pauses automatic chapter switching and the status changes to **Free Explore**, so you can compare modes at your own pace. Press Replay or navigate to another chapter to resume the automatic tour.
+Builds 4D space from the ground up: extruding 0D → 4D while a "dimension ledger" updates, projecting the 16-cell tesseract, slicing 3D and 4D solids (the hypercube's cross-sections run tetrahedron → truncated tetrahedron → octahedron), double rotation in the XY and ZW planes, projections of 4D–7D cubes, the Dalí unfolded net, and a free-exploration view with rotation presets.
 
-## Highlights
+### 02 · Relativity — *from a light clock to a black hole*
 
-- Pure HTML + CSS + Canvas 2D. Every 4D → 3D → 2D projection is computed in real time; there are no external libraries, fonts or images.
-- The tesseract slice mode computes the actual 3D cross-section of the hypercube against `x + y + z + w = c` and builds its convex hull on the fly.
-- The higher-dimensional mode uses recursive perspective projection from nD down to 4D, then to 3D and the screen.
-- The explorer's 4D view presets project the hypercube along four symmetry directions: cell center, vertex, edge and square face.
-- Titles stay on a single line, and the layout adapts to desktop, tablet, mobile portrait and landscape screens.
+| # | Scene | What you can play with |
+|---|-------|------------------------|
+| 00 | Light clock | Change β from 0.05 to 0.95 and watch the photon's diagonal path lengthen; γ = 1/√(1−β²) |
+| 01 | Relativity of simultaneity | A 300 m train at β = 0.2–0.6; see the rear light flash before the front one in the platform frame (Δt′ = γvL₀/c² = 0.75 μs at β = 0.6) |
+| 02 | Muons reach the ground | β = 0.5–0.999; compare Earth frame (lifetime γτ, 10 km atmosphere) with muon frame (lifetime 2.20 μs, atmosphere contracted to H₀/γ). At β = 0.998, γ = 15.82, lifetime 34.8 μs, thickness 0.63 km, survival ≈ 38% |
+| 03 | Mass–energy equivalence | A log-scale mass slider (0.1 g → 1 kg) shows E = mc² in joules, tons of TNT and kWh: 1 g → 9.0×10¹³ J ≈ 21.5 kt TNT |
+| 04 | Equivalence principle | Light bending in an accelerating elevator vs. in gravity; gravitational redshift gh/c² ≈ 1.1×10⁻¹³ per km |
+| 05 | Curved spacetime | Deflection α = 4GM/(bc²) = 2rₛ/b: 1.75″ at the Sun's limb; Mercury's 43″/century; GW150914 (36 + 29 → 62 M☉, ~3 M☉ radiated) |
+| 06 | Black holes | Earth, Sun, Sgr A* and M87* presets; move from 1.05 rₛ to 5 rₛ and watch the hovering clock rate √(1−rₛ/r) |
 
-## Run Locally
+Deep links are supported, e.g. `?scene=2&frame2=muon&beta2=0.9&manual=1&paused=1` or `?scene=6&preset6=m87&r6=2&manual=1&paused=1`.
 
-Open `index.html` directly, or serve the folder:
+## Controls (same in every guide)
 
-```bash
-python -m http.server 8000
-# then visit http://localhost:8000
+| Input | Action |
+|-------|--------|
+| `Space` | Pause / resume |
+| `←` / `→` | Previous / next chapter |
+| `1` … `7` | Jump straight to a chapter |
+| `R` | Replay from the beginning |
+| Click a chapter pill or a progress segment | Jump to that chapter |
+| Drag any slider / toggle a segmented button | Freeze auto-play and enter free exploration |
+
+## Repository layout
+
 ```
-
-## Repository
-
-```text
 .
-├── index.html   # the complete interactive animation
-└── README.md
+├── index.html                     # Atlas landing page (cards linking to every guide)
+├── guides/
+│   ├── fourth-dimension/
+│   │   └── index.html             # 01 · Fourth Dimension (single file)
+│   └── relativity/
+│       └── index.html             # 02 · Relativity (single file)
+├── README.md
+└── 四维空间.html                   # optional local shortcut → guides/fourth-dimension/
 ```
+
+Every guide lives at `guides/<slug>/index.html` and is fully self-contained: CSS, JavaScript and Canvas drawing are inlined, there are no fonts, images or libraries to fetch. GitHub Pages serves the repository root, so `guides/<slug>/` is immediately available at `https://daidalos0x.github.io/visual-atlas/guides/<slug>/`.
+
+## Adding a new guide
+
+1. Create `guides/<slug>/index.html` as a single self-contained file. Reuse the shared visual system: dark background `#05070f`, glass panels, a `--accent` colour per scene, a top bar with the Visual Atlas brand linking back to `../`, a chapter nav, a progress bar, and the keyboard shortcuts above.
+2. Add a card for it in the root `index.html` (copy an existing `.card`, set its accent class and thumbnail SVG, update the guide count).
+3. Add a row to the table and a short section in this README.
+4. Update the GitHub repository description/topics if the new field broadens the scope.
+
+## Accuracy notes
+
+Numbers shown in the guides are checked against standard references and rounded only for display:
+
+- **Relativity** — muon lifetime 2.1969811 μs and mass 105.658 MeV (PDG); c = 299 792.458 km/s; solar Schwarzschild radius 2.953 km, Earth 8.87 mm; deflection of light at the solar limb 1.75″; Mercury perihelion advance 43″/century; GW150914 masses 36 + 29 → 62 M☉, ~3 M☉ radiated, peak power ≈ 3.6×10⁴⁹ W, detected 2015-09-14; Pound–Rebka (1959–60, 22.5 m tower, fractional shift ≈ 2.5×10⁻¹⁵); Hafele–Keating (1971, eastward −59 ± 10 ns, westward +273 ± 7 ns); GPS net clock correction +38.6 μs/day; Sgr A* rₛ ≈ 1.27×10⁷ km, M87* rₛ ≈ 1.92×10¹⁰ km; photon sphere at 1.5 rₛ.
+- **Fourth Dimension** — the tesseract's 16 vertices, 32 edges, 24 squares and 8 cubic cells; the binomial count C(n,k)·2ⁿ⁻ᵏ for n-dimensional hypercubes.
+
+If you spot an error, please open an issue — correctness matters more than polish here.
