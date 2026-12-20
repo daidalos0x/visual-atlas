@@ -80,7 +80,7 @@ The whole process is written down as a reusable skill in [`skills/visual-atlas-g
    node skills/visual-atlas-guide/scripts/shot.js --url guides/<slug>/index.html --w 375 --h 667 --mobile 1 --q "scene=0&t=3&paused=1" --shot /tmp/shot.png
    node skills/visual-atlas-guide/scripts/run-checks.js --url guides/<slug>/index.html --checks guides/<slug>/tests.js --w 1440 --h 900
    ```
-   `run-checks.js` runs a built-in structure suite (chapter nav, progress, keyboard, pause, play button, free-exploration mode, HUD placement, single-line title, overflow) plus your per-guide assertions, and fails on any console error.
+   `run-checks.js` runs a built-in structure suite (chapter nav, progress, keyboard, pause, play button, free-exploration mode, HUD placement, single-line title, overflow) plus your per-guide assertions, and fails on any console error. The relativity guide ships with its own [`guides/relativity/tests.js`](guides/relativity/tests.js) as a full-size example — 25 structure checks + 53 guide assertions (78 in total) at every viewport.
 4. **Publish.** Add one card in the root `index.html`, a row and a scene section in this README, update the accuracy notes, commit and push; GitHub Pages rebuilds in under a minute.
 
 ## Accuracy notes

@@ -175,7 +175,7 @@ node $S/run-checks.js --url $G --w 844  --h 390 --mobile 1
 node $S/run-checks.js --url $G --checks guides/<slug>/tests.js --w 1440 --h 900
 ```
 
-`tests.js` is a function body (see `assets/checks.example.js`) using `nav(i)`, `setRange(control, value)`, `seg(control, value)`,
+`tests.js` is a function body (see `assets/checks.example.js` for the template, `guides/relativity/tests.js` for a full-size 53-assertion example) using `nav(i)`, `setRange(control, value)`, `seg(control, value)`,
 `txt(id)`, `key()`, `ok(name, cond, info)`. Assert **exact display strings** (e.g. `txt('f2Life') === '2.20 μs'`), because
 they are what the reader sees; when an assertion fails, first recompute by hand — sometimes the expectation is wrong, sometimes the code is.
 Cover: each slider at 2–3 values (min, default, max), each segmented option, one HUD-less scene, one boundary value (β = 0.999, r = 1.05 rₛ).

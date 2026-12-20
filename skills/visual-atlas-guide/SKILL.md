@@ -115,7 +115,7 @@ All scripts are zero-dependency Node (≥ 22) and live in `skills/visual-atlas-g
 - `references/workflow.md` — phase-by-phase commands: research/fact sheet, scene spec table, build options, screenshot matrix, checks, publishing and Pages verification, landing card snippet.
 - `references/checklist.md` — pre-ship checklist (accuracy, structure, visual, interaction, publishing) and a table of real pitfalls with causes and fixes.
 - `assets/guide-template.html` — working 2-scene starter with the full engine (validated by lint and the structure suite); copy it for every new guide.
-- `assets/checks.example.js` — example per-guide assertions for the template.
+- `assets/checks.example.js` — example per-guide assertions for the template; `guides/relativity/tests.js` is the full-size example (53 guide assertions covering every slider, toggle and boundary value of the relativity guide).
 
 ## Quality bar
 
