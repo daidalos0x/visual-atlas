@@ -56,6 +56,12 @@ Deep links are supported, e.g. `?scene=2&frame2=muon&beta2=0.9&manual=1&paused=1
 │   │   └── index.html             # 01 · Fourth Dimension (single file)
 │   └── relativity/
 │       └── index.html             # 02 · Relativity (single file)
+├── skills/
+│   └── visual-atlas-guide/        # The playbook: design system, workflow, template, QA scripts
+│       ├── SKILL.md
+│       ├── references/            # design-system.md · workflow.md · checklist.md
+│       ├── assets/                # guide-template.html · checks.example.js
+│       └── scripts/               # lint-guide.js · shot.js · run-checks.js
 ├── README.md
 └── 四维空间.html                   # optional local shortcut → guides/fourth-dimension/
 ```
@@ -64,10 +70,18 @@ Every guide lives at `guides/<slug>/index.html` and is fully self-contained: CSS
 
 ## Adding a new guide
 
-1. Create `guides/<slug>/index.html` as a single self-contained file. Reuse the shared visual system: dark background `#05070f`, glass panels, a `--accent` colour per scene, a top bar with the Visual Atlas brand linking back to `../`, a chapter nav, a progress bar, and the keyboard shortcuts above.
-2. Add a card for it in the root `index.html` (copy an existing `.card`, set its accent class and thumbnail SVG, update the guide count).
-3. Add a row to the table and a short section in this README.
-4. Update the GitHub repository description/topics if the new field broadens the scope.
+The whole process is written down as a reusable skill in [`skills/visual-atlas-guide/`](skills/visual-atlas-guide/SKILL.md) — the design system (`references/design-system.md`), the step-by-step workflow with commands (`references/workflow.md`), the pre-ship checklist and known pitfalls (`references/checklist.md`), a working starter (`assets/guide-template.html`) and three zero-dependency Node scripts. In short:
+
+1. **Research first.** Cross-check every number in two sources and write a fact sheet before designing scenes — the guide is only as good as its numbers.
+2. **Start from the template.** `cp skills/visual-atlas-guide/assets/guide-template.html guides/<slug>/index.html`, then rewrite only the copy, the HUD blocks, `SCENES[]` and the `drawSceneN()` functions; the engine (layout, keyboard, progress, "free exploration" mode, deep links) stays untouched.
+3. **Look at screenshots, then run the checks.**
+   ```bash
+   node skills/visual-atlas-guide/scripts/lint-guide.js guides/<slug>/index.html
+   node skills/visual-atlas-guide/scripts/shot.js --url guides/<slug>/index.html --w 375 --h 667 --mobile 1 --q "scene=0&t=3&paused=1" --shot /tmp/shot.png
+   node skills/visual-atlas-guide/scripts/run-checks.js --url guides/<slug>/index.html --checks guides/<slug>/tests.js --w 1440 --h 900
+   ```
+   `run-checks.js` runs a built-in structure suite (chapter nav, progress, keyboard, pause, play button, free-exploration mode, HUD placement, single-line title, overflow) plus your per-guide assertions, and fails on any console error.
+4. **Publish.** Add one card in the root `index.html`, a row and a scene section in this README, update the accuracy notes, commit and push; GitHub Pages rebuilds in under a minute.
 
 ## Accuracy notes
 
